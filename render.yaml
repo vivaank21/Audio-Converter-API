@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: audio-converter-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: API_KEY
+        generateValue: true
+      - key: REQUIRE_API_KEY
+        value: "true"
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: DATA_DIR
+        value: /data
+      - key: MAX_DURATION
+        value: "3600"
+      - key: FILE_TTL
+        value: "1800"
